@@ -1,0 +1,9 @@
+dir_count=$(find $path -mindepth 1 -type d | wc -l)
+top_folders=$(find $path -mindepth 1 -type d -exec du -h --separate-dirs {} + | sort -rh | head -n 5 | awk '{print NR " - " $2 ", " $1}')
+files_count=$(find $path -type f | wc -l)
+conf_files=$(find $path -type f -name "*.conf" | wc -l)                                                                                   #conf
+text_files=$(find $path -type f -name "*.txt" | wc -l)                                                                                    #textfile
+exec_files=$(find $path -type f -executable | wc -l)                                                                                      #исполняемые
+log_files=$(find $path -type f -name "*.log" | wc -l)                                                                                     #log
+arc_files=$(find $path -type f -name "*.zip" -o -name "*.tz" -o -name "*.tar" -o -name "*.shar" -o -name "*.7z" -o -name "*.rar" | wc -l) #arch
+links=$(find $path -type l | wc -l)                                                                                                       #сылка символич
